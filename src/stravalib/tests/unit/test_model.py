@@ -185,6 +185,27 @@ def test_relaxed_activity_tags_validation(
     assert ("Unexpected activity tags" in caplog.text) == expect_warning
 
 
+@pytest.mark.parametrize("klass", (SummaryActivity, DetailedActivity))
+def test_photo_count_deprecated(klass):
+    """Reading photo_count warns and points to total_photo_count, but still
+    returns the value Strava sent."""
+    obj = klass.model_validate({"photo_count": 2, "total_photo_count": 3})
+
+    with pytest.warns(DeprecationWarning, match="total_photo_count"):
+        assert obj.photo_count == 2
+
+
+@pytest.mark.parametrize("klass", (SummaryActivity, DetailedActivity))
+def test_photo_count_no_warning_without_access(klass, recwarn):
+    """Validating and serializing an activity does not warn, and
+    model_dump() keeps photo_count."""
+    obj = klass.model_validate({"photo_count": 2, "total_photo_count": 3})
+
+    assert obj.total_photo_count == 3
+    assert obj.model_dump()["photo_count"] == 2
+    assert not [w for w in recwarn if w.category is DeprecationWarning]
+
+
 @pytest.mark.parametrize(
     "a_attr,a_value,b_attr,b_value,expected_attr_equality",
     (

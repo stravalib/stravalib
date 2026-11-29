@@ -10,12 +10,16 @@
 
 ### Changed
 - Change: Keep `Client.deauthorize()` and use Strava's `/oauth/revoke` endpoint with HTTP Basic authentication and a form-encoded token. Prefer the refresh token, falling back to the access token, and send the matching `token_type_hint`. Missing credentials or the absence of both tokens raises `ValueError`. Revocation does not refresh the token first (@mifuha, #738).
+- Change: stravalib now requires pydantic 2.7 or later, the first version that warns when code reads a deprecated field (@gmann14, #764)
 
 ### Fixed
 - Fix: Keep fetching activities after a short page until an empty page or the requested limit is reached. Other iterator callers keep their existing behavior (@mifuha, #756).
 - Fix: Keep fetching `Client.get_athlete_clubs`, `Client.get_activity_kudos`, `Client.get_starred_segments`, and `Client.get_routes` results after a short page until an empty page or the requested limit is reached, as `Client.get_activities` does. A traversal that ends on a short, non-empty page now makes one more request, for the empty terminal page (@Arjun8242, #761).
 - Fix: Respect both overall and non-upload quotas when throttling API responses, while keeping activity creation and uploads exempt from non-upload limits. Preserve two-argument custom limiter callbacks (@mifuha, #758).
 - Fix: The `explore_segments` warning and docs now say that Strava restricted the endpoint to the Extended Access Tier on September 1, 2026. Before, they said that Strava restricts it on that date (@jsamoocha, #745)
+
+### Deprecated
+- Deprecate: The `photo_count` attribute of `SummaryActivity` and `DetailedActivity`. Reading it emits a `DeprecationWarning` that tells you to use `total_photo_count`, which counts all photos and videos attached to the activity. Validating or serializing an activity, for example with `model_dump()`, does not warn, and `model_dump()` still includes `photo_count`. Strava marked the field as deprecated in its API spec without a changelog entry or a removal date (@gmann14, #764)
 
 ### Removed
 - Remove: `Client.get_club_members`, `Client.get_club_activities`, `Client.get_club_admins`, the `members` and `activities` properties of club objects, and `model.ClubActivity`. Strava removed the Club Members, Club Activities, and Club Admins endpoints on September 1, 2026 (@jsamoocha, #745)
