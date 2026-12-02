@@ -1262,6 +1262,21 @@ class SummaryActivity(MetaActivity, strava_model.SummaryActivity):
     timezone: TimezoneType | None = None
     total_elevation_gain: DistanceType | None = None
 
+    # Deprecated attributes. Pydantic emits the DeprecationWarning when the
+    # attribute is read, but not on validation or model_dump().
+    photo_count: int | None = Field(
+        None,
+        deprecated=(
+            'The "photo_count" attribute is deprecated by Strava and will be '
+            'removed in the future. Instead, you can use "total_photo_count", '
+            "which counts all photos and videos attached to the activity."
+        ),
+    )
+    """
+    Deprecated by Strava, use ``total_photo_count`` instead. Reading this
+    attribute emits a ``DeprecationWarning``.
+    """
+
     # Undocumented attributes:
     utc_offset: float | None = None
     location_city: str | None = None
