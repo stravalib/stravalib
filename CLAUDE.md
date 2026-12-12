@@ -167,7 +167,7 @@ Core dependencies (see pyproject.toml):
 - pint: Unit conversion
 - arrow: Advanced datetime handling
 - requests: HTTP client
-- pydantic>=2.0: Data validation and serialization
+- pydantic>=2.7: Data validation and serialization
 
 Note: Timezone handling uses the standard library `zoneinfo` module (Python 3.9+)
 
