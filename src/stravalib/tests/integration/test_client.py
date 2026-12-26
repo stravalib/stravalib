@@ -947,6 +947,22 @@ def test_update_athlete(
             None,
         ),
         (
+            {
+                "sport_type": "TrailRun",
+                "elapsed_time": datetime.timedelta(days=1, hours=2),
+            },
+            {"sport_type": "TrailRun", "elapsed_time": "93600"},
+            None,
+        ),
+        (
+            {
+                "sport_type": "TrailRun",
+                "elapsed_time": datetime.timedelta(days=2),
+            },
+            {"sport_type": "TrailRun", "elapsed_time": "172800"},
+            None,
+        ),
+        (
             {"sport_type": "TrailRun", "distance": 1000},
             {"sport_type": "TrailRun", "distance": "1000"},
             None,

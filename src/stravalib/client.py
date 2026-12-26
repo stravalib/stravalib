@@ -830,7 +830,8 @@ class Client:
             )
 
         if isinstance(elapsed_time, timedelta):
-            elapsed_time = elapsed_time.seconds
+            # timedelta.seconds leaves out whole days
+            elapsed_time = elapsed_time // timedelta(seconds=1)
 
         if isinstance(distance, pint.Quantity):
             distance = unit_helper.meters(distance).magnitude
